@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#F5E4DC">
+  <title>90 Seconds</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- ============ HOME ============ -->
+  <div id="screen-home" class="screen active">
+    <div class="center">
+      <div class="home-logo">
+        <i data-lucide="mic" class="icon-xl"></i>
+      </div>
+      <h1>90 Seconds</h1>
+      <p class="tagline">Houd de telefoon boven je hoofd<br>en laat de rest raden!</p>
+      <button class="btn btn-primary" onclick="startGame()">
+        <i data-lucide="play" class="icon-btn"></i>
+        Spelen!
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ SPELERS ============ -->
+  <div id="screen-players" class="screen">
+    <div class="players-layout">
+      <div class="players-left">
+        <h2>Wie is er aan de beurt?</h2>
+        <p class="players-hint">Tik op een naam om te kiezen</p>
+        <div class="add-player-row">
+          <input id="player-input" class="player-input" type="text" placeholder="Naam toevoegen…" maxlength="20">
+          <button class="btn-add" onclick="addPlayer()">
+            <i data-lucide="plus" class="icon-btn"></i>
+          </button>
+        </div>
+      </div>
+      <div class="players-right">
+        <div id="player-list" class="player-list"></div>
+        <button id="btn-play" class="btn btn-primary" onclick="beginRound()" disabled>
+          <i data-lucide="play" class="icon-btn"></i>
+          Spelen!
+        </button>
+        <button class="btn btn-ghost" onclick="showHome()">Stoppen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SPELEN ============ -->
+  <div id="screen-game" class="screen">
+
+    <!-- Aftelling overlay -->
+    <div id="countdown-overlay" class="countdown-overlay">
+      <div id="countdown-num" class="countdown-num">3</div>
+      <p id="countdown-name" class="countdown-hint"></p>
+    </div>
+
+    <div class="game-top">
+      <div id="timer" class="timer">90</div>
+      <div id="game-player-name" class="game-player-name"></div>
+      <div id="score-display" class="score-pill">0</div>
+      <button class="btn-stop" onclick="event.stopPropagation(); endGame()">
+        <i data-lucide="square" class="icon-stop"></i>
+      </button>
+    </div>
+
+    <div class="game-middle">
+      <div id="card" class="card"
+           ontouchstart="touchStart(event)"
+           ontouchend="touchEnd(event)"
+           ontouchcancel="touchCancel()">
+        <div id="card-word" class="card-word">…</div>
+      </div>
+    </div>
+
+    <!-- Flash overlay -->
+    <div id="feedback" class="feedback">
+      <i id="fb-icon" data-lucide="check" class="icon-feedback"></i>
+    </div>
+
+  </div>
+
+  <!-- ============ RESULTAAT ============ -->
+  <div id="screen-results" class="screen">
+    <div class="center">
+      <p id="result-player-name" class="result-player-name"></p>
+      <div id="result-stars" class="stars"></div>
+      <div class="final-num" id="final-correct">0</div>
+      <p class="final-lbl">goed geraden</p>
+      <p class="skipped-count" id="final-skipped"></p>
+      <div id="scoreboard" class="scoreboard"></div>
+      <div id="results-list" class="results-list"></div>
+      <button id="btn-next-player" class="btn btn-primary" onclick="nextPlayer()">
+        <i data-lucide="refresh-cw" class="icon-btn"></i>
+        Volgende speler!
+      </button>
+      <button id="btn-show-winner" class="btn btn-primary btn-winner-cta" onclick="showWinner()" style="display:none">
+        <i data-lucide="trophy" class="icon-btn"></i>
+        Wie heeft gewonnen?!
+      </button>
+      <button class="btn btn-ghost" onclick="showHome()">Stoppen</button>
+    </div>
+  </div>
+
+  <!-- ============ WINNAAR ============ -->
+  <div id="screen-winner" class="screen">
+    <div id="confetti-container" class="confetti-container"></div>
+    <div class="center winner-center">
+      <div class="winner-trophy">🏆</div>
+      <p class="winner-label">Winnaar!</p>
+      <p id="winner-name" class="winner-name"></p>
+      <p id="winner-stats" class="winner-stats"></p>
+      <div id="winner-scoreboard" class="scoreboard winner-scoreboard"></div>
+      <button class="btn btn-primary" onclick="playAgain()">
+        <i data-lucide="refresh-cw" class="icon-btn"></i>
+        Opnieuw spelen!
+      </button>
+      <button class="btn btn-ghost" onclick="showHome()">Stoppen</button>
+    </div>
+  </div>
+
+  <!-- Draai je telefoon (portrait) -->
+  <div id="rotate-overlay">
+    <div class="rotate-box">
+      <i data-lucide="smartphone" class="icon-rotate"></i>
+      <p>Draai je telefoon!</p>
+      <p class="rotate-sub">Dit spel werkt liggend</p>
+    </div>
+  </div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/tilt.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+</body>
+</html>
